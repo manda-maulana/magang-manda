@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equityworld Futures - Portal Informasi Lengkap</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body, html{font-family:'Poppins', sans-serif;scroll-behavior:smooth;background:#f0f2f5;color:#333;line-height:1.6;overflow-x:hidden;}
+
+    /* SLIDER CONTAINER */
+    .slider-container {
+      display: flex;
+      width: 400%;
+      height: 100vh;
+      transition: transform 0.5s ease-in-out;
+    }
+    
+    .slide {
+      width: 25%;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    /* NAVIGATION */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(26,42,87,0.95);
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      padding: 15px 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    nav a {
+      color: #ffd700;
+      font-weight: 600;
+      margin: 0 20px;
+      text-decoration: none;
+      transition: 0.3s;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    
+    nav a:hover {
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    
+    @media(max-width:768px) {
+      nav a {
+        margin: 0 10px;
+        font-size: 0.9rem;
+      }
+    }
+    
+    @media(max-width:480px) {
+      nav {
+        flex-wrap: wrap;
+        padding: 10px 0;
+      }
+      
+      nav a {
+        margin: 5px 10px;
+      }
+    }
+
+    /* SLIDE 1 - COVER */
+    .cover {
+      position: relative;
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(135deg, #1a1f3d, #2c2f6e, #3f4aa3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      overflow: hidden;
+    }
+    
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(2px);
+      z-index: 1;
+    }
+    
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: #ffd700;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: float 20s linear infinite;
+    }
+    
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) translateX(0);
+      }
+      100% {
+        transform: translateY(-10vh) translateX(50px);
+      }
+    }
+    
+    .content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 20px;
+      max-width: 900px;
+    }
+    
+    .logo {
+      max-width: 200px;
+      margin-bottom: 25px;
+      filter: drop-shadow(0 0 15px rgba(255,215,0,0.7));
+      animation: slideDown 1s ease-out;
+    }
+    
+    @keyframes slideDown {
+      from {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    
+    h1 {
+      font-size: 3em;
+      font-weight: bold;
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #f1c27d, #ff9900, #f1c27d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3s infinite;
+    }
+    
+    @keyframes shimmer {
+      0% {
+        background-position: -500px 0;
+      }
+      100% {
+        background-position: 500px 0;
+      }
+    }
+    
+    .subtitle {
+      font-size: 1.2em;
+      color: #f1c27d;
+      margin-bottom: 30px;
+      font-weight: 500;
+    }
+    
+    .info {
+      max-width: 600px;
+      font-size: 1em;
+      line-height: 1.6;
+      color: #e0e0e0;
+      margin: 0 auto;
+      background: rgba(26,42,87,0.5);
+      padding: 20px;
+      border-radius: 10px;
+      backdrop-filter: blur(5px);
+    }
+    
+    .info p {
+      margin-bottom: 10px;
+    }
+    
+    .info strong {
+      color: #fff;
+    }
+    
+    @media(max-width:768px) {
+      h1 {
+        font-size: 2.2em;
+      }
+      
+      .info {
+        font-size: 0.9em;
+        padding: 15px;
+      }
+    }
+    
+    @media(max-width:480px) {
+      h1 {
+        font-size: 1.8em;
+      }
+      
+      .logo {
+        max-width: 150px;
+      }
+      
+      .subtitle {
+        font-size: 1em;
+        margin-bottom: 20px;
+      }
+    }
+
+    /* SLIDE 2 - STRUKTUR LEGALITAS */
+    .legalitas-container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 80px 20px 20px;
+    }
+
+    /* SECTION HEADER */
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+    }
+    
+    .section-header h2 {
+      color: #004080;
+      margin-bottom: 10px;
+      font-size: 2.2rem;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .section-header h2:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, #1a2a57, #3498db);
+      border-radius: 3px;
+    }
+    
+    @media(max-width:768px) {
+      .section-header h2 {
+        font-size: 1.8rem;
+      }
+    }
+
+    /* STRUKTUR LEGALITAS */
+    .structure-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+    
+    .single-center, .double-center, .triple-center {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .institution {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      min-width: 250px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border-top: 5px solid #1a2a57;
+      position: relative;
+      overflow: hidden;
+      flex: 1;
+    }
+    
+    .institution:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 25px rgba(0,0,0,0.12);
+    }
+    
+    .institution::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #1a2a57, #3498db);
+    }
+    
+    .center-institution {
+      background: linear-gradient(135deg, #f0f8ff 0%, #e6f2ff 100%);
+      border: 2px solid #3498db;
+      padding: 25px;
+      box-shadow: 0 10px 25px rgba(52,152,219,0.2);
+    }
+    
+    .full-width {
+      width: 100%;
+      max-width: 700px;
+    }
+    
+    .institution h3 {
+      color: #1a2a57;
+      margin-bottom: 10px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    
+    .institution p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 8px;
+    }
+    
+    .institution-icon {
+      font-size: 28px;
+      margin-bottom: 15px;
+      color: #1a2a57;
+    }
+    
+    .law-reference {
+      font-style: italic;
+      color: #7f8c8d;
+      font-size: 12px;
+      display: block;
+      margin-top: 8px;
+    }
+    
+    .website-link {
+      color: #3498db;
+      font-size: 14px;
+      display: block;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+    
+    .website-link:hover {
+      text-decoration: underline;
+    }
+    
+    .small-text {
+      font-size: 13px;
+      margin-top: 5px;
+      color: #666;
+    }
+    
+    .arrow-down {
+      width: 0;
+      height: 0;
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
+      border-top: 20px solid #3498db;
+      margin: 0 auto 25px;
+      filter: drop-shadow(0 3px 5px rgba(0,0,0,0.1));
+    }
+    
+    .connection-line {
+      width: 2px;
+      height: 30px;
+      background: #3498db;
+      margin: 0 auto;
+    }
+    
+    @media(max-width:768px) {
+      .institution {
+        min-width: 100%;
+      }
+    }
+
+    /* SLIDE 3 - TABEL KONTRAK */
+    .kontrak-container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 80px 20px 20px;
+    }
+
+    /* TABEL KONTRAK */
+    .table-container {
+      overflow-x: auto;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      margin-bottom: 50px;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #fff;
+    }
+    
+    thead {
+      background-color: #004080;
+      color: #fff;
+    }
+    
+    th, td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    th {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    
+    tbody tr:nth-child(even) {
+      background-color: #f4f6fa;
+    }
+    
+    tbody tr:hover {
+      background-color: #dbe6f1;
+      transition: 0.2s;
+    }
+    
+    td[data-label] {
+      font-weight: 400;
+    }
+    
+    .trading-hours {
+      font-size: 0.9em;
+    }
+    
+    .trading-hours ul {
+      margin: 5px 0;
+      padding-left: 20px;
+    }
+    
+    .trading-hours li {
+      margin-bottom: 3px;
+    }
+    
+    @media(max-width:768px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+      
+      thead tr {
+        display: none;
+      }
+      
+      tr {
+        margin-bottom: 15px;
+        border-radius: 10px;
+        background: #fff;
+        padding: 10px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+      }
+      
+      td {
+        position: relative;
+        padding-left: 50%;
+        border: none;
+        text-align: left;
+      }
+      
+      td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        top: 15px;
+        font-weight: 600;
+        color: #004080;
+      }
+    }
+
+    /* SLIDE 4 - ILUSTRASI OVERNIGHT */
+    .overnight-container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 80px 20px 20px;
+    }
+
+    /* ILUSTRASI OVERNIGHT */
+    .illustration-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .illustration-header {
+      position: relative;
+      background: linear-gradient(135deg, #1a2a57, #3498db);
+      padding: 30px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    
+    .overlay-text {
+      font-size: 2rem;
+      font-weight: 700;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+      margin-bottom: 15px;
+    }
+    
+    .illustration-icon {
+      font-size: 80px;
+      color: rgba(255,255,255,0.2);
+      text-align: center;
+      margin: 20px 0;
+    }
+    
+    .card {
+      background-color: white;
+      padding: 25px;
+      border-radius: 15px;
+      margin: 20px 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      border-left: 5px solid #3498db;
+    }
+    
+    .card h3 {
+      color: #1a2a57;
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+    }
+    
+    .calculation p {
+      font-size: 1rem;
+      margin: 10px 0;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e0e0e0;
+    }
+    
+    .calculation p:last-child {
+      border-bottom: none;
+    }
+    
+    .total {
+      color: #004080;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    
+    .cta {
+      text-align: center;
+      margin: 30px 0;
+      font-size: 1.1rem;
+      padding: 25px;
+      background: linear-gradient(135deg, #f0f8ff, #e6f2ff);
+      border-radius: 12px;
+      transition: transform 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      border: 1px solid #d0e4ff;
+    }
+    
+    .cta a {
+      color: #004080;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s;
+      display: inline-block;
+      padding: 10px 20px;
+      background: #ffd700;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+    
+    .cta a:hover {
+      color: #1a2a57;
+      background: #ffc400;
+    }
+    
+    .cta:hover {
+      transform: translateY(-5px);
+    }
+    
+    @media(max-width:768px) {
+      .overlay-text {
+        font-size: 1.6rem;
+      }
+      
+      .illustration-icon {
+        font-size: 60px;
+      }
+    }
+
+    /* NAVIGATION ARROWS */
+    .nav-arrows {
+      position: fixed;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 20px;
+      z-index: 999;
+      pointer-events: none;
+    }
+    
+    .nav-arrow {
+      background: rgba(26,42,87,0.8);
+      color: #ffd700;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      pointer-events: all;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    
+    .nav-arrow:hover {
+      background: rgba(26,42,87,1);
+      transform: scale(1.1);
+    }
+    
+    .nav-arrow.disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    
+    .nav-arrow.disabled:hover {
+      transform: none;
+      background: rgba(26,42,87,0.8);
+    }
+
+    /* SLIDE INDICATORS */
+    .slide-indicators {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 999;
+    }
+    
+    .slide-indicator {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .slide-indicator.active {
+      background: #ffd700;
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a data-slide="0">Home</a>
+    <a data-slide="1">Struktur Legalitas</a>
+    <a data-slide="2">Tabel Kontrak</a>
+    <a data-slide="3">Ilustrasi Overnight</a>
+  </nav>
+
+  <!-- SLIDER CONTAINER -->
+  <div class="slider-container" id="slider">
+    <!-- SLIDE 1 - COVER -->
+    <section class="slide" id="slide1">
+      <div class="cover">
+        <div class="overlay"></div>
+        <div class="particles" id="particles"></div>
+        <div class="content">
+          <div class="1631349578771-removebg-preview.png">
+          </div>
+          <h1>EQUITYWORLD FUTURES</h1>
+          <div class="subtitle">Member of Jakarta Futures Exchange & Indonesian Derivatives Clearing House</div>
+          <div class="info">
+            <p><strong>Alamat:</strong><br>Trillium Office & Residence, Lt.2 & 3<br>Jl. Pemuda No. 108-116, Surabaya 60271</p>
+            <p><strong>Telp:</strong> 031 6000 3788 (Hunting) | <strong>Fax:</strong> 031 6000 3688</p>
+            <p><strong>Email:</strong> corporate@equityworld-futures.co.id<br><strong>Website:</strong> www.equityworld-futures.co.id</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 - STRUKTUR LEGALITAS DENGAN POSISI YANG BENAR -->
+    <section class="slide" id="slide2">
+      <div class="legalitas-container">
+        <div class="section-header">
+          <h2>STRUKTUR LEGALITAS</h2>
+          <p>Struktur hukum dan regulasi yang mengatur operasional Equityworld Futures</p>
+        </div>
+        <div class="structure-container">
+
+          <!-- LEVEL 1: PEMERINTAH -->
+          <div class="single-center">
+            <div class="institution center-institution">
+              <div class="institution-icon"><i class="fas fa-landmark"></i></div>
+              <h3>KEMENTERIAN PERDAGANGAN</h3>
+              <p>Pemerintah Republik Indonesia</p>
+              <p class="law-reference">Pembina dan Pengawas Perdagangan Berjangka</p>
+            </div>
+          </div>
+
+          <div class="connection-line"></div>
+
+          <!-- LEVEL 2: REGULATOR & BANK SENTRAL - POSISI DIPERBAIKI -->
+          <div class="triple-center">
+            <div class="institution center-institution">
+              <div class="institution-icon"><i class="fas fa-shield-alt"></i></div>
+              <h3>OJK</h3>
+              <p>Otoritas Jasa Keuangan</p>
+              <p class="law-reference">Pengawas jasa keuangan non-bank</p>
+            </div>
+            <div class="institution center-institution">
+              <div class="institution-icon"><i class="fas fa-balance-scale"></i></div>
+              <h3>BAPPEBTI</h3>
+              <p>Badan Pengawas Perdagangan Berjangka Komoditi</p>
+              <p class="law-reference">Regulator utama perdagangan berjangka</p>
+            </div>
+            <div class="institution center-institution">
+              <div class="institution-icon"><i class="fas fa-university"></i></div>
+              <h3>BANK INDONESIA</h3>
+              <p>Bank Sentral Republik Indonesia</p>
+              <p class="law-reference">Pengawas sistem pembayaran dan nilai tukar</p>
+            </div>
+          </div>
+
+          <div class="connection-line"></div>
+
+          <!-- LEVEL 3: BURSA, KLAIRING & ASOSIASI -->
+          <div class="triple-center">
+            <div class="institution center-institution">
+              <div class="institution-icon"><i class="fas fa-exchange-alt"></i></div>
+              <h3>BBJ</h3>
+              <p>Bursa Berjangka Jakarta</p>
+              <p class="law-reference">Penyelenggara perdagangan berjangka</p>
+            </div>
+            <div class="institution center-institution">
+              <div class="institution-icon"><i class="fas fa-handshake"></i></div>
+              <h3>ASPEBTINDO</h3>
+              <p>Asosiasi Pedagang Berjangka Indonesia</p>
+              <p class="law-reference">Asosiasi perusahaan pialang berjangka</p>
+            </div>
+            <div class="institution center-institution">
+              <div class="institution-icon"><i class="fas fa-shield-alt"></i></div>
+              <h3>KBI</h3>
+              <p>Kliring Berjangka Indonesia</p>
+              <p class="law-reference">Lembaga kliring dan penjamin transaksi</p>
+            </div>
+          </div>
+
+          <div class="connection-line"></div>
+
+          <!-- LEVEL 4: BROKER -->
+          <div class="single-center">
+            <div class="institution center-institution full-width">
+              <div class="institution-icon"><i class="fas fa-chart-line"></i></div>
+              <h3>EQUITYWORLD FUTURES</h3>
+              <p>Perusahaan Pialang Berjangka</p>
+              <p class="law-reference">Anggota Bursa Berjangka Jakarta</p>
+              <p class="small-text">No. Reg: 18/BAPPEBTI/SI/01/2002</p>
+            </div>
+          </div>
+
+          <div class="connection-line"></div>
+
+          <!-- LEVEL 5: NASABAH & BANK KUSTODI -->
+          <div class="double-center">
+            <div class="institution">
+              <div class="institution-icon"><i class="fas fa-user-tie"></i></div>
+              <h3>MASYARAKAT</h3>
+              <p>Investor & Trader</p>
+              <p class="law-reference">Pengguna jasa pialang berjangka</p>
+            </div>
+            <div class="institution">
+              <div class="institution-icon"><i class="fas fa-piggy-bank"></i></div>
+              <h3>SEGREGATED ACCOUNT</h3>
+              <p>BNI, Mandiri, BCA, dll</p>
+              <p class="law-reference">Bank penyimpan dana nasabah</p>
+            </div>
+          </div>
+
+        </div>
+        
+        <!-- LEGENDA STRUKTUR -->
+        <div class="card" style="margin-top: 40px;">
+          <h3>Keterangan Struktur Regulasi:</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 15px;">
+            <div>
+              <p><strong>BAPPEBTI:</strong> Badan Pengawas Perdagangan Berjangka Komoditi - Regulator utama</p>
+              <p><strong>BBJ:</strong> Bursa Berjangka Jakarta - Tempat transaksi dilakukan</p>
+              <p><strong>KBI:</strong> Kliring Berjangka Indonesia - Penjamin transaksi</p>
+            </div>
+            <div>
+              <p><strong>OJK:</strong> Otoritas Jasa Keuangan - Pengawas jasa keuangan</p>
+              <p><strong>APEBINDO:</strong> Asosiasi Pedagang Berjangka Indonesia</p>
+              <p><strong>Bank Kustodi:</strong> Bank penyimpan dana nasabah (BNI, Mandiri, BCA, dll)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 - TABEL KONTRAK DENGAN DATA LENGKAP -->
+    <section class="slide" id="slide3">
+      <div class="kontrak-container">
+        <div class="section-header">
+          <h2>Spesifikasi Kontrak Gulir Harian Emas Loco London</h2>
+          <p>Perbandingan kontrak XUL10 dan XULF</p>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr><th>Items</th><th>XUL10</th><th>XULF</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Items">Rate</td><td data-label="XUL10">Fixed (USD 1 = IDR 10,000)</td><td data-label="XULF">Floating (USD)</td></tr>
+              <tr><td data-label="Items">Trade Size</td><td data-label="XUL10">100 Troy Ounce</td><td data-label="XULF">100 Troy Ounce</td></tr>
+              <tr><td data-label="Items">Trading Hours</td>
+                <td data-label="XUL10" class="trading-hours">
+                  Monday – Friday<br>
+                  <ul>
+                    <li>Summer: 06:00 – 03:30 WIB</li>
+                    <li>Winter: 06:00 – 04:30 WIB</li>
+                  </ul>
+                </td>
+                <td data-label="XULF" class="trading-hours">
+                  Monday – Friday<br>
+                  <ul>
+                    <li>Summer: 06:00 – 03:30 WIB</li>
+                    <li>Winter: 06:00 – 04:30 WIB</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr><td data-label="Items">Margin for Day Trade</td><td data-label="XUL10">IDR 10,000,000 / lot</td><td data-label="XULF">USD 1,000 / lot</td></tr>
+              <tr><td data-label="Items">Margin for Overnight</td><td data-label="XUL10">IDR 20,000,000 / lot</td><td data-label="XULF">USD 2,000 / lot</td></tr>
+              <tr><td data-label="Items">Facility Fee</td><td data-label="XUL10">IDR 150,000 / lot / side</td><td data-label="XULF">USD 15 / lot / side</td></tr>
+              <tr><td data-label="Items">Rollover Fee for Buy / Sell</td><td data-label="XUL10">IDR 50,000 / lot / night</td><td data-label="XULF">USD 5 / lot / night</td></tr>
+              <tr><td data-label="Items">Value Added Tax*</td><td data-label="XUL10">11% of Commission</td><td data-label="XULF">11% of Commission</td></tr>
+              <tr><td data-label="Items">Maintenance Margin</td><td data-label="XUL10">70% of Margin Required</td><td data-label="XULF">70% of Margin Required</td></tr>
+              <tr><td data-label="Items">Auto Liquidation</td><td data-label="XUL10">30% of Margin Required</td><td data-label="XULF">30% of Margin Required</td></tr>
+              <tr><td data-label="Items">Price Source</td><td data-label="XUL10">Winquote / Telequote</td><td data-label="XULF">Winquote / Telequote</td></tr>
+              <tr><td data-label="Items">Price Guidance</td><td data-label="XUL10">Last Trade</td><td data-label="XULF">Last Trade</td></tr>
+              <tr><td data-label="Items">Minimum Price Spread Quote</td><td data-label="XUL10">USD 0.40 / troy ounce / side</td><td data-label="XULF">USD 0.40 / troy ounce / side</td></tr>
+              <tr><td data-label="Items">Hectic Price Spread Quote</td><td data-label="XUL10">Based on market</td><td data-label="XULF">Based on market</td></tr>
+              <tr><td data-label="Items">Minimum Price Movement</td><td data-label="XUL10">USD 0.01 / troy ounce</td><td data-label="XULF">USD 0.01 / troy ounce</td></tr>
+              <tr><td data-label="Items">Range For Limit & Stop Order</td><td data-label="XUL10">IDR 60,000 – IDR 200,000</td><td data-label="XULF">USD 6 – USD 20</td></tr>
+              <tr><td data-label="Items">Hectic Range Price For Limit & Stop Order</td><td data-label="XUL10">Based on market</td><td data-label="XULF">Based on market</td></tr>
+              <tr><td data-label="Items">Delivery By</td><td data-label="XUL10">Cash Settlement</td><td data-label="XULF">Cash Settlement</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 - ILUSTRASI OVERNIGHT -->
+    <section class="slide" id="slide4">
+      <div class="overnight-container">
+        <div class="section-header">
+          <h2>Ilustrasi Perhitungan Overnight</h2>
+          <p>Contoh perhitungan profit/loss untuk trading XULF</p>
+        </div>
+        <div class="illustration-container">
+          <div class="illustration-header">
+            <div class="overlay-text">Overnight Trading XULF</div>
+            <div class="illustration-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+          </div>
+          <div class="card calculation">
+            <h3>Contoh Perhitungan:</h3>
+            <p>Ibu Icha mengambil posisi <strong>SELL</strong> 2 kontrak di harga <strong>3850,95</strong></p>
+            <p>Posisi ditutup di harga <strong>3842,15</strong></p>
+            <p>Perhitungan profit/kontrak: 3850,95 - 3842,15 = 8,80 USD</p>
+            <p>Total untuk 2 kontrak: 8,80 x 2 = <span class="total">17,60 USD</span></p>
+          </div>
+          <div class="cta">
+            Ingin melihat ilustrasi transaksi lengkap dan cara perhitungannya secara interaktif? <br>
+            <a href="https://www.equityworld-futures.com/index.php/id/produk-kami/illustrasi-transaksi" target="_blank">Klik di sini dan temukan rahasianya!</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- NAVIGATION ARROWS -->
+  <div class="nav-arrows">
+    <div class="nav-arrow prev" id="prevSlide">
+      <i class="fas fa-chevron-left"></i>
+    </div>
+    <div class="nav-arrow next" id="nextSlide">
+      <i class="fas fa-chevron-right"></i>
+    </div>
+  </div>
+
+  <!-- SLIDE INDICATORS -->
+  <div class="slide-indicators" id="slideIndicators">
+    <div class="slide-indicator active" data-slide="0"></div>
+    <div class="slide-indicator" data-slide="1"></div>
+    <div class="slide-indicator" data-slide="2"></div>
+    <div class="slide-indicator" data-slide="3"></div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Initialize slider
+    let currentSlide = 0;
+    const totalSlides = 4;
+    const slider = document.getElementById('slider');
+    const prevButton = document.getElementById('prevSlide');
+    const nextButton = document.getElementById('nextSlide');
+    const indicators = document.querySelectorAll('.slide-indicator');
+    const navLinks = document.querySelectorAll('nav a');
+
+    // Update slider position
+    function updateSlider() {
+      slider.style.transform = `translateX(-${currentSlide * 25}%)`;
+      
+      // Update indicators
+      indicators.forEach((indicator, index) => {
+        if (index === currentSlide) {
+          indicator.classList.add('active');
+        } else {
+          indicator.classList.remove('active');
+        }
+      });
+      
+      // Update navigation buttons
+      prevButton.classList.toggle('disabled', currentSlide === 0);
+      nextButton.classList.toggle('disabled', currentSlide === totalSlides - 1);
+    }
+
+    // Navigation functions
+    function goToSlide(slideIndex) {
+      if (slideIndex >= 0 && slideIndex < totalSlides) {
+        currentSlide = slideIndex;
+        updateSlider();
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        updateSlider();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateSlider();
+      }
+    }
+
+    // Event listeners
+    prevButton.addEventListener('click', prevSlide);
+    nextButton.addEventListener('click', nextSlide);
+
+    indicators.forEach(indicator => {
+      indicator.addEventListener('click', () => {
+        const slideIndex = parseInt(indicator.getAttribute('data-slide'));
+        goToSlide(slideIndex);
+      });
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        const slideIndex = parseInt(link.getAttribute('data-slide'));
+        goToSlide(slideIndex);
+      });
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        prevSlide();
+      } else if (e.key === 'ArrowRight') {
+        nextSlide();
+      }
+    });
+
+    // Particles animation
+    const particlesContainer = document.getElementById('particles');
+    for(let i = 0; i < 80; i++) {
+      let p = document.createElement('div');
+      p.classList.add('particle');
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = 15 + Math.random() * 10 + 's';
+      p.style.opacity = Math.random();
+      particlesContainer.appendChild(p);
+    }
+
+    // Initialize slider on load
+    updateSlider();
+  </script>
+
+</body>
+</html>
